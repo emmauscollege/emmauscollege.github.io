@@ -7,119 +7,143 @@ Je gaat je eigen webshop maken!
 <!--more-->
 
 ## Opdrachtbeschrijving
-De opdracht in het kort is: Maak in groepjes van twee je eigen webshop. Je gebruikt de startcode en breidt de database uit met jouw producten. De api en het website deel pas je aan waar dat nodig is.
+De opdracht in het kort: maak in een team van twee je eigen webshop. Je ontwerpt eerst de database, daarna bouw je hem met de startcode. De API en de website pas je aan zodat alle gegevens uit je database netjes in de webshop te zien zijn.
 
 {{% expand "Inschrijven" %}}
-Je schrijft je in via Github Classroom (login met je github account).
-- [5Hin1 CAM 25/26](https://classroom.github.com/a/pFBDVHZL)
-- [5Vin1 CAM 25/26](https://classroom.github.com/a/MsCS6MNK)
-- [5Vin2 CAM 25/26](https://classroom.github.com/a/VDMmARsy)
+Je schrijft je in via [Classroom50](https://classroom50.org/) (log in met je GitHub-account).
+
 
 **De teamnaam die je invult is de voornamen van de leerlingen in je team, gescheiden door een streepje.** <br/>
-Bijvoorbeeld piet-truus.
+Bijvoorbeeld lynn-frank.
 
+Je team krijgt één repository op GitHub met de startcode. Elk teamlid opent die repository in zijn eigen Codespace: klik op de groene knop Code → Codespaces → Create codespace. Hoe je de webshop start, staat in de README van de startcode.
 {{% /expand %}}
 
 {{% expand "Kies wat je gaat verkopen" %}}
-Je bent vrij om zelf te kiezen wat je in je webshop gaat verkopen. Je docent moet goedkeuren wat je verkoopt. Je kunt denken aan kleding, producten die te maken hebben met je idool, zelfgemaakte sieraden, tweedehandsspullen enzovoort. Het hoeven niet persé bestaande producten te zijn. 
+Je kiest zelf wat je verkoopt, bijvoorbeeld kleding, merchandise van je idool, zelfgemaakte sieraden of tweedehandsspullen. Het hoeven geen bestaande producten te zijn. Je docent keurt je keuze goed.
+
+Kies iets waarbij je producten genoeg eigenschappen hebben om er meerdere tabellen van te maken, zoals merken, categorieën, maten of kleuren.
+
+**Tip: maak tabellen over je producten, niet over klanten en bestellingen**
+
+Maak liever geen tabellen voor klanten, accounts of bestellingen. Dan moeten klanten ook kunnen inloggen, wachtwoorden moeten veilig opgeslagen worden en iedereen mag alleen zijn eigen bestellingen zien. Dat wordt heel snel ingewikkeld. Op het VWO mag het, maar we raden het af. De startcode laat een bestelling alleen in de terminal zien, en dat is genoeg.
+
+Je komt makkelijk aan vijf tabellen door je producten zelf goed uit te werken. Een voorbeeld voor een sneakershop:
+
+| Tabel | Kolommen | Relatie |
+|---|---|---|
+| `merken` | id, naam, land | |
+| `categorieen` | id, naam | |
+| `producten` | id, naam, beschrijving, prijs, merk_id, categorie_id | elk product heeft één merk en één categorie (1:n) |
+| `maten` | id, maat | |
+| `product_maten` | product_id, maat_id, voorraad | koppeltabel: een product heeft meerdere maten en een maat hoort bij meerdere producten (n:m) |
+
+Andere ideeën voor tabellen: kleuren, materialen, leveranciers, artiesten, genres, reviews of tags.
 {{% /expand %}}
 
 {{% expand "Werkwijze" %}}
-- Je maakt deze opdracht in een team van twee personen. De docent geeft aan hoe de teams gemaakt worden. Je bepaalt zelf hoe je het werk binnen je team verdeelt, zolang iedereen een gelijkwaardige bijdrage levert. Je krijgt één cijfer per team, maar de docent kan hiervan afwijken als teamleden geen gelijkwaardige bijdrage hebben geleverd. 
-- Je krijgt van de docent startcode voor deze opdracht. Deze staat klaar in een repo op GitHub. Er is één repo per team. 
-- Je maakt code in Gitpod. Elk teamlid heeft zijn eigen Gitpod omgeving.
-- Elke week (liefst vaker) slaan alle teamleden hun tussentijdse werk op in de repo op GitHub. Zo zorgen jullie ervoor dat de laatste werkende versie van jullie opdracht steeds op GitHub staat.
-- Deze opdracht maak je alsof het een echt project is. Je maakt eerst een planning. Daarna kijk je wekelijks of je nog volgens plan loopt. Als je niet volgens plan loopt, dan stuur je bij. In de les word je hiermee geholpen, maar uiteindelijk moet jij zorgen dat je op tijd klaar bent en een goed resultaat oplevert. 
+- Je werkt in een team van twee. De docent bepaalt hoe de teams gemaakt worden. Jullie verdelen het werk zelf, zolang iedereen een gelijkwaardige bijdrage levert. Je krijgt één cijfer per team, maar de docent kan daarvan afwijken als de bijdrage niet gelijkwaardig is.
+- Je krijgt startcode in een repository op GitHub. Er is één repository per team.
+- Je programmeert in GitHub Codespaces. Elk teamlid heeft zijn eigen Codespace.
+- Sla je werk elke les op in GitHub (commit). Zo staat de laatste werkende versie altijd online en is te zien wie wat gedaan heeft.
+- Je werkt als in een echt project: je maakt eerst een planning, kijkt elke week of je nog op schema ligt en stuurt bij als dat nodig is. In de les word je hierbij geholpen, maar uiteindelijk zorg je zelf dat je op tijd klaar bent.
 {{% /expand %}}
 
 {{% expand "Beoordeling" %}}
-Het cijfer dat je voor je PO krijgt wordt vanuit verschillende invalshoeken bepaald: 
-- De technische kwaliteit van de database (vwo 40%, havo 60%)
-- De technische kwaliteit van de aanpassingen in de api en het website-deel (vwo 20%, havo 10%)
-- Uitbreidingen die je hebt toegevoegd (vwo 20%, havo 10%)
-- Inzet, planning en samenwerking (20%)
+| Onderdeel | havo | vwo |
+|---|---|---|
+| Database (ontwerp en SQL) | 60% | 40% |
+| API en website | 10% | 20% |
+| Uitbreidingen | 10% | 20% |
+| Inzet, planning en samenwerking | 20% | 20% |
 
 **Minimale eisen**
 
-Voordat je een cijfer krijgt voor je PO, wordt gekeken of je werk voldoet aan de minimale eisen. Werk dat niet voldoet aan de minimale eisen krijgt het cijfer 1,0. De minimale eisen zijn:
-- De inhoud van je webshop is moreel verantwoord: het is niet beledigend, visueel gewelddadig of op andere manieren onfatsoenlijk.
-- Natuurlijk mag je overleggen met klasgenoten en mag je op internet kijken hoe je bepaalde dingen kunt maken. Let wel op dat je geen plagiaat pleegt. Je mag maximaal 5 regels code overnemen van andere leerlingen of internet en je schrijft in het commentaar erbij waar je het voorbeeld vandaan hebt. Dat geldt ook voor code die je zelf vertaalt naar het Nederlands. Overtypen van code uit een Youtube-video of een tutorial van internet volgen en dat resultaat inleveren is niet toegestaan.
-- Je gebruikt de startcode die je krijgt.
-- Je gebruikt het stappenplan dat bij deze opdracht gegeven is.
-- Een download in zip-formaat van je opdracht mag maximaal 50 MB groot zijn.
+Werk dat niet aan alle minimale eisen voldoet, krijgt het cijfer 1,0.
+- De inhoud van je webshop is fatsoenlijk: niet beledigend, niet gewelddadig en niet op een andere manier ongepast.
+- Je gebruikt de startcode en het stappenplan van deze opdracht.
+- Je levert een strokendiagram en een multipliciteitsdiagram in.
+- Je pleegt geen plagiaat. Overleggen met klasgenoten en opzoeken hoe iets werkt mag. Je neemt maximaal 5 regels code over van anderen of van internet, en je zet in het commentaar waar die code vandaan komt. Dat geldt ook voor code die je zelf naar het Nederlands vertaalt. Een tutorial of video nadoen en dat resultaat inleveren is niet toegestaan.
+- Een zip-download van je repository is maximaal 50 MB.
 
 **Database**
-Enkele punten waarop gelet kan worden bij de beoordeling zijn
-- Je database is genormaliseerd, dat betekent dat je redundante gegevens hebt voorkomen door het gebruik van meerdere tabellen.
-- Je database bevat minimaal tien producten
-- Je neemt ten minste vijf eigenschappen van producten op.
+- Je strokendiagram staat in de derde normaalvorm: er zijn geen herhalende groepen, geen gedeeltelijke afhankelijkheden en geen transitieve afhankelijkheden.
+- Je multipliciteitsdiagram klopt met je strokendiagram en met je SQL-code.
 - Je database bevat minimaal vijf tabellen.
-- Je database bevat minimaal één relatie van de vorm 1:n en minimaal één relatie van de vorm n:m.
-- Je SQL-code is toegankelijk, dat wil zeggen niet complexer dan nodig, logisch georganiseerd en waar nodig voorzien van commentaar.
+- Je database bevat minimaal één 1:n-relatie en minimaal één n:m-relatie.
+- Je database bevat minimaal tien producten met minimaal vijf eigenschappen.
+- Je gebruikt primaire en vreemde sleutels op de juiste manier.
+- Je SQL-code is overzichtelijk: niet ingewikkelder dan nodig, logisch geordend en waar nodig voorzien van commentaar.
 
-**API en web**
-Enkele punten waarop gelet kan worden bij de beoordeling zijn.
-- De API is aangepast, zodat hij alle informatie uit de database kan doorgeven aan je website.
-- De html en scripts in je website zijn aangepast, zodat ze alle data die de api levert netjes laten zien.
+**API en website**
+- De API geeft alle gegevens uit de database door aan de website.
+- De website laat alle gegevens uit de API netjes zien.
 
 **Uitbreidingen**
-Enkele punten waarop gelet kan worden bij de beoordeling zijn.
-- Je hebt functies toegevoegd waaruit blijkt dat je heel goed begrijpt hoe de database, api en website samenwerken. Je kunt bijvoorbeeld denken aan het aanbrengen van filters waarmee je snel producten kunt zoeken, of een zoekfunctie.
-- Je hebt substantiële (grote) toevoegingen gedaan aan de html/css van het web-site gedeelte, zowel wat betreft de layout als de functionaliteit. Je kunt bijvoorbeeld denken aan een uitbreiding van meerdere pagina’s met nuttige informatie voor kopers.
-- … 
+- Je hebt functies toegevoegd waaruit blijkt dat je goed begrijpt hoe database, API en website samenwerken, bijvoorbeeld filters, een zoekfunctie of sorteren.
+- Je hebt de website flink uitgebreid, zowel in opmaak als in functionaliteit, bijvoorbeeld met extra pagina's met nuttige informatie voor kopers.
 
 **Inzet, planning en samenwerking**
-- Je toont inzet tijdens de lessen
-- De planning is vooraf gemaakt, gevolgd en als nodig bijgesteld.
-- De taakverdeling is duidelijk en alle teamleden dragen in gelijke mate bij.
-- Het werk is verdeeld over de weken waarin aan de opdracht kon worden gewerkt, dit blijkt onder andere uit de commits in Github.
+- Je toont inzet tijdens de lessen.
+- De planning is vooraf gemaakt, gevolgd en waar nodig bijgesteld.
+- De taakverdeling is duidelijk en beide teamleden dragen evenveel bij.
+- Het werk is verspreid over de weken van de opdracht. Dat is onder andere te zien aan de commits in GitHub.
 {{% /expand %}}
 
 {{% expand "Inleveren" %}}
-- De deadline voor inleveren vind je in de lesplanner.
-- Je kunt vragen stellen tot de laatste les voor de deadline.
-- Je zorgt dat alle bestanden in die nodig zijn om je spel te spelen in GitHub staan, dit zijn ten minste: index.html, style.css en script.js. Als je plaatjes gebruikt, dan staan die er ook bij.
-- Uit de versie historie in GitHub blijkt wanneer je wat gedaan hebt.
-- De laatste versie van je PO die op het moment van de deadline in GitHub staat, wordt gebruikt voor de beoordeling.
+- De deadline staat in de lesplanner. Je kunt vragen stellen tot de laatste les voor de deadline.
+- Zet je strokendiagram en multipliciteitsdiagram als afbeelding of pdf in je repository.
+- Zorg dat alle bestanden die nodig zijn om je webshop te laten werken in GitHub staan, ook je plaatjes.
+- De laatste versie in GitHub op het moment van de deadline wordt beoordeeld.
 {{% /expand %}}
 
 ## Hulpmiddelen
 We gebruiken in deze opdracht de volgende tools:
 1. [GitHub](/tools/github/)
-2. [Gitpod](/tools/gitpod/)
+2. [GitHub Codespaces](https://docs.github.com/nl/codespaces)
 
 ## Startcode
 {{<image src="../webshop/webshop_github.png" link="https://github.com/emmauscollege/5HV-webshop-template">}}
 
 ## Stappenplan
-Werk de planning af van boven naar beneden. Vul de planning aan en stel bij terwijl je aan de opdracht werkt.
+Werk de stappen van boven naar beneden af. Vul je planning aan en stel hem bij terwijl je aan de opdracht werkt.
 
-{{% expand "Stap 1: Start" %}} 
-1. Pas de achtergrondkleur van de shop aan (zie mapje web)
-2. Pas de titel van het eerste product in de shop aan (zie mapje db)
-3. Pas de query aan zodat getoonde producten gesorteerd worden op naam (zie mapje api)
+{{% expand "Stap 1: Database ontwerpen" %}}
+1. Schrijf op welke gegevens je over je producten wilt bewaren.
+2. Maak een strokendiagram van je database in de derde normaalvorm (3NF).
+3. Maak een multipliciteitsdiagram waarin je laat zien hoe de tabellen met elkaar samenhangen (1:n en n:m).
+4. Laat beide diagrammen controleren door je docent voordat je verdergaat.
 {{% /expand %}}
 
-{{% expand "Stap 2: Database opzetten" %}}
-1. Maak tabellen en velden (CREATE TABLE commando) in je database waarin alle informatie kan worden opgeslagen die je over je producten wilt tonen.<br>
-Tip: je kunt een multipliciteitendiagram gebruiken als tussenstap voor je database-ontwerp
-2. Vul de tabellen met informatie (INSERT commando)
-3. Voeg eventueel plaatjes toe (web/images map)
+{{% expand "Stap 2: Kennismaken met de startcode" %}}
+1. Bekijk de uitlegvideo's onderaan deze pagina.
+2. Start de webshop in je Codespace en bekijk hem in de browser.
+3. Pas de achtergrondkleur van de shop aan (map `web`, bestand `css/style.css`).
+4. Pas de naam van het eerste product aan (map `db`, bestand `create.sql`).
+5. Pas de query aan zodat de producten op naam gesorteerd worden (map `api`, bestand `index.js`).
+6. Maak een planning voor de rest van de opdracht.
 {{% /expand %}}
 
-{{% expand  "Stap 3: API aanpassen" %}} 
-1. Pas de API aan, zodat je alle informatie uit je database kunt opvragen via de API
+{{% expand "Stap 3: Database bouwen" %}}
+1. Maak de tabellen uit je ontwerp met `CREATE TABLE` in `db/create.sql`.
+2. Vul de tabellen met `INSERT INTO`.
+3. Voeg plaatjes van je producten toe in `web/images`.
+4. Controleer met `sqlite3 db/my.db` of alles goed in de database staat.
 {{% /expand %}}
 
-{{% expand "Stap 4: Website aanpassen" %}}
-1. Pas de website aan, zodat alle informatie getoond wordt.
+{{% expand "Stap 4: API aanpassen" %}}
+1. Pas de queries in `api/index.js` aan, zodat de API alle gegevens van je producten doorgeeft. Gebruik `JOIN` om tabellen te combineren.
+2. Controleer het antwoord door `/api/products` achter het adres van je webshop te zetten.
 {{% /expand %}}
 
-{{% expand "Stap 5: Webshop verder verbeteren" %}}
-1. Herhaal stap 2 t/m 4 om je webshop verder te verbeteren. 
-Voor en goed cijfer is het belangrijk dat je laat zien dat je uitstekend begrepen hebt hoe je een webshop moet opzetten.
+{{% expand "Stap 5: Website aanpassen" %}}
+1. Pas de pagina's in `web` aan, zodat alle gegevens uit de API netjes te zien zijn.
 {{% /expand %}}
 
-## Uitlegvideo's (have en vwo)
+{{% expand "Stap 6: Webshop uitbreiden" %}}
+1. Herhaal stap 3 tot en met 5 om je webshop verder te verbeteren. Denk aan filters (bijvoorbeeld op merk of maat), een zoekfunctie, sorteren of extra pagina's.
+2. Voor een goed cijfer laat je zien dat je goed begrijpt hoe database, API en website samenwerken.
+{{% /expand %}}
+
+## Uitlegvideo's (havo en vwo)
 {{<video id="PLpTljPS--R5CiJtenJC9FZT7vZcOklU4X">}}
-  
