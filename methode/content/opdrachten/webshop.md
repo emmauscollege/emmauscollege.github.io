@@ -99,8 +99,8 @@ Werk dat niet aan alle minimale eisen voldoet, krijgt het cijfer 1,0.
 
 ## Hulpmiddelen
 We gebruiken in deze opdracht de volgende tools:
-1. [GitHub](/tools/github/)
-2. [GitHub Codespaces](https://docs.github.com/nl/codespaces)
+1. [GitHub Codespaces](https://docs.github.com/nl/codespaces)
+2. [Uitleg: Template](Webshop-uitleg.pptx)
 
 ## Startcode
 {{<image src="../webshop/webshop_github.png" link="https://github.com/emmauscollege/5HV-webshop-template">}}
